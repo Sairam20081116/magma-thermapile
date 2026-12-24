@@ -8,17 +8,38 @@
 
   let lastTime = 0;
   let elapsedTime = 0;
-  const env = window.MagmaGame.createLevel1Environment();
-  const player = window.MagmaGame.createPlayer(84, 502);
-  const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
-  const thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
-  const doors = [
+  let currentLevel = 1;
+  let gameState = "PLAYING"; // "MENU", "INSTRUCTIONS", "PLAYING", "WIN", "LOSE"
+
+  let env = window.MagmaGame.createLevel1Environment();
+  let player = window.MagmaGame.createPlayer(84, 502);
+  let embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
+  let thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
+  let doors = [
     window.MagmaGame.createDoor("d1", 980, 448, 26, 92, [
       { x: 646, y: 407 },
       { x: 993, y: 407 },
       { x: 993, y: 448 }
     ])
   ];
+
+  function loadLevel(levelNum) {
+    currentLevel = levelNum;
+    gameState = "PLAYING";
+    particles.length = 0;
+    env = window.MagmaGame.createLevel1Environment();
+    player = window.MagmaGame.createPlayer(84, 502);
+    embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
+    thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
+    doors = [
+      window.MagmaGame.createDoor("d1", 980, 448, 26, 92, [
+        { x: 646, y: 407 },
+        { x: 993, y: 407 },
+        { x: 993, y: 448 }
+      ])
+    ];
+    showStatus("LEVEL 1: COLLECT EMBER (E)", "#ffd166", 3.0);
+  }
   const particles = [];
   const keys = {};
   let statusMessage = "HEAT AVAILABLE";
