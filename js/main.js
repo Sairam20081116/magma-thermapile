@@ -366,6 +366,23 @@
     }
     window.MagmaGame.renderPlayer(ctx, player);
     window.MagmaGame.renderFog(ctx, fog);
+    if (gameState === "PLAYING" && currentLevel === 1) {
+      let tut = "Step 1: Collect the glowing Ember (press E)";
+      if (player.heatEnergy > 0 && !thermopiles[0].active) {
+        tut = window.MagmaGame.isThermopileAligned(thermopiles[0])
+          ? "Step 3: Press SPACE near Thermopile to transfer heat!"
+          : "Step 2: Align Thermopile (press R or Click it)";
+      } else if (thermopiles[0].active) {
+        tut = "Step 4: Proceed through the open door to EXIT!";
+      }
+      ctx.fillStyle = "rgba(18, 13, 22, 0.78)";
+      ctx.fillRect(310, 650, 580, 28);
+      ctx.fillStyle = "#ffe8cc";
+      ctx.font = "bold 13px Courier New";
+      ctx.textAlign = "center";
+      ctx.fillText(tut, 600, 669);
+    }
+
     window.MagmaGame.renderHUD(ctx, {
       level: currentLevel,
       heatEnergy: player.heatEnergy,
