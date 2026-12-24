@@ -313,6 +313,14 @@
       level: currentLevel,
       heatEnergy: player.heatEnergy,
       maxHeatEnergy: player.maxHeatEnergy,
+      thermopiles,
+      doors,
+      embers,
+      fogDensity: fog.density,
+      ventWarning: vents.some((v) => v.state === "WARNING" || v.state === "ACTIVE"),
+      objective: currentLevel === 1
+        ? "L1: Collect Ember (E), Align TP (R/Click), Transfer (Space), Exit!"
+        : "L2: Power BOTH Thermopiles before embers cool!",
       statusMessage,
       statusColor,
       statusTimer
