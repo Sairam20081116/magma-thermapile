@@ -21,7 +21,7 @@ window.MagmaGame.createPlayer = function (x, y) {
   };
 };
 
-window.MagmaGame.updatePlayerMovement = function (player, keys, dt, bounds) {
+window.MagmaGame.updatePlayerMovement = function (player, keys, dt, bounds, solids) {
   let moveX = 0;
   if (keys["ArrowLeft"] || keys["KeyA"]) moveX -= 1;
   if (keys["ArrowRight"] || keys["KeyD"]) moveX += 1;
@@ -41,8 +41,12 @@ window.MagmaGame.updatePlayerMovement = function (player, keys, dt, bounds) {
     player.onGround = false;
   }
 
-  player.x += player.vx * dt;
-  player.y += player.vy * dt;
+  if (solids && window.MagmaGame.resolveCollisions) {
+    window.MagmaGame.resolveCollisions(player, solids, dt);
+  } else {
+    player.x += player.vx * dt;
+    player.y += player.vy * dt;
+  }
 
   // Keep inside playable boundaries
   if (player.x < bounds.left) player.x = bounds.left;

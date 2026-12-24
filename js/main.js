@@ -30,12 +30,20 @@
 
   function update(dt) {
     elapsedTime += dt;
+    const solids = [...env.walls, ...env.platforms];
     window.MagmaGame.updatePlayerMovement(player, keys, dt, {
       left: 28,
       right: 1172,
       top: 100,
       bottom: 692
-    });
+    }, solids);
+
+    if (window.MagmaGame.checkLavaHazard(player, env.lavaPools)) {
+      player.x = 84;
+      player.y = 502;
+      player.vx = 0;
+      player.vy = 0;
+    }
     for (const spark of bgSparks) {
       spark.y -= spark.speedY * dt;
       if (spark.y < 80) {
