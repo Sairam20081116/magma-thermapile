@@ -27,18 +27,45 @@
     currentLevel = levelNum;
     gameState = "PLAYING";
     particles.length = 0;
-    env = window.MagmaGame.createLevel1Environment();
-    player = window.MagmaGame.createPlayer(84, 502);
-    embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
-    thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
-    doors = [
-      window.MagmaGame.createDoor("d1", 980, 448, 26, 92, [
-        { x: 646, y: 407 },
-        { x: 993, y: 407 },
-        { x: 993, y: 448 }
-      ])
-    ];
-    showStatus("LEVEL 1: COLLECT EMBER (E)", "#ffd166", 3.0);
+
+    if (levelNum === 1) {
+      env = window.MagmaGame.createLevel1Environment();
+      player = window.MagmaGame.createPlayer(84, 502);
+      embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
+      thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
+      doors = [
+        window.MagmaGame.createDoor("d1", 980, 448, 26, 92, [
+          { x: 646, y: 407 },
+          { x: 993, y: 407 },
+          { x: 993, y: 448 }
+        ])
+      ];
+      showStatus("LEVEL 1: COLLECT EMBER (E)", "#ffd166", 3.0);
+    } else {
+      env = window.MagmaGame.createLevel2Environment();
+      player = window.MagmaGame.createPlayer(72, 512);
+      embers = [
+        window.MagmaGame.createEmber("e1", 340, 210, 65, 1.4),
+        window.MagmaGame.createEmber("e2", 360, 520, 65, 1.4)
+      ];
+      thermopiles = [
+        window.MagmaGame.createThermopile("tp1", 610, 174, 135, 50, "d1"),
+        window.MagmaGame.createThermopile("tp2", 610, 454, 225, 50, "d2")
+      ];
+      doors = [
+        window.MagmaGame.createDoor("d1", 990, 368, 24, 92, [
+          { x: 668, y: 207 },
+          { x: 1002, y: 207 },
+          { x: 1002, y: 368 }
+        ]),
+        window.MagmaGame.createDoor("d2", 1030, 368, 24, 92, [
+          { x: 668, y: 487 },
+          { x: 1042, y: 487 },
+          { x: 1042, y: 368 }
+        ])
+      ];
+      showStatus("LEVEL 2: POWER BOTH THERMOPILES!", "#ff922b", 3.0);
+    }
   }
   const particles = [];
   const keys = {};
