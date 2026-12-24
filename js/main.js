@@ -24,6 +24,26 @@
     statusTimer = duration || 2.0;
   }
 
+  function spawnTransferParticles(fromPlayer, toTp) {
+    const sx = fromPlayer.x + fromPlayer.w / 2;
+    const sy = fromPlayer.y + fromPlayer.h / 2;
+    const tx = toTp.x + toTp.w / 2;
+    const ty = toTp.y + toTp.h / 2;
+    for (let i = 0; i < 12; i++) {
+      const t = 0.25 + i * 0.03;
+      particles.push({
+        x: sx + (Math.random() - 0.5) * 14,
+        y: sy + (Math.random() - 0.5) * 14,
+        vx: (tx - sx) / t,
+        vy: (ty - sy) / t,
+        life: t,
+        maxLife: t,
+        color: toTp.active ? "#2de39a" : "#ff922b",
+        size: 5
+      });
+    }
+  }
+
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
     if (e.code === "KeyE" && !e.repeat) {
@@ -55,9 +75,11 @@
         } else if (res.status === "CHARGING") {
           window.MagmaGame.Audio.playTransfer();
           showStatus("CHARGING", "#ffd166", 1.6);
+          spawnTransferParticles(player, tp);
         } else if (res.status === "THERMOPILE_ACTIVE") {
           window.MagmaGame.Audio.playActivate();
           showStatus("THERMOPILE ACTIVE", "#2de39a", 2.2);
+          spawnTransferParticles(player, tp);
         }
       }
     }

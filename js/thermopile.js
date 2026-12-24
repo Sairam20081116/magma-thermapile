@@ -85,6 +85,14 @@ window.MagmaGame.renderThermopiles = function (ctx, thermopiles, time, fogOpacit
     const aligned = window.MagmaGame.isThermopileAligned(tp);
 
     // Basalt housing
+    if (tp.active) {
+      const pulse = 0.25 + 0.18 * Math.sin(time * 5);
+      ctx.save();
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = "#2de39a";
+      ctx.fillRect(tp.x - 6, tp.y - 6, tp.w + 12, tp.h + 12);
+      ctx.restore();
+    }
     ctx.fillStyle = "#2b2330";
     ctx.fillRect(tp.x, tp.y, tp.w, tp.h);
     ctx.strokeStyle = tp.active ? "#2de39a" : aligned ? "#38d9ff" : "#5c4766";
