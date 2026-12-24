@@ -38,6 +38,49 @@ window.MagmaGame.createLevel1Environment = function () {
   };
 };
 
+window.MagmaGame.createLevel2Environment = function () {
+  return {
+    walls: [
+      { x: 0, y: 72, w: 1200, h: 28 },
+      { x: 0, y: 692, w: 1200, h: 28 },
+      { x: 0, y: 72, w: 28, h: 648 },
+      { x: 1172, y: 72, w: 28, h: 648 }
+    ],
+    platforms: [
+      // Left entry & connector
+      { x: 28, y: 550, w: 180, h: 142 },
+      { x: 120, y: 390, w: 130, h: 24 },
+      // Upper lane
+      { x: 220, y: 240, w: 260, h: 24 },
+      { x: 520, y: 240, w: 240, h: 24 },
+      { x: 800, y: 260, w: 190, h: 24 },
+      // Lower lane
+      { x: 250, y: 550, w: 230, h: 26 },
+      { x: 520, y: 520, w: 240, h: 26 },
+      { x: 800, y: 550, w: 170, h: 26 },
+      // Right exit chamber
+      { x: 980, y: 460, w: 192, h: 232 }
+    ],
+    lavaPools: [
+      { x: 208, y: 636, w: 772, h: 56 }
+    ],
+    crystals: [
+      { x: 80, y: 120, color: "#38d9ff", size: 15 },
+      { x: 350, y: 210, color: "#ff8c32", size: 16 },
+      { x: 640, y: 210, color: "#38d9ff", size: 16 },
+      { x: 640, y: 492, color: "#ff6b2b", size: 15 },
+      { x: 1080, y: 130, color: "#38d9ff", size: 18 }
+    ],
+    exitDoor: {
+      x: 1094,
+      y: 368,
+      w: 56,
+      h: 92,
+      unlocked: false
+    }
+  };
+};
+
 window.MagmaGame.renderEnvironment = function (ctx, env, time) {
   // Draw cave walls
   for (const wall of env.walls) {
