@@ -10,7 +10,7 @@
   let elapsedTime = 0;
   let currentLevel = 1;
   let levelTimer = 0;
-  let gameState = "PLAYING"; // "MENU", "INSTRUCTIONS", "PLAYING", "WIN", "LOSE"
+  let gameState = "MENU"; // "MENU", "INSTRUCTIONS", "PLAYING", "WIN", "LOSE"
 
   let env = window.MagmaGame.createLevel1Environment();
   let player = window.MagmaGame.createPlayer(84, 502);
@@ -164,6 +164,27 @@
     const rect = canvas.getBoundingClientRect();
     const mx = ((e.clientX - rect.left) / rect.width) * GAME_WIDTH;
     const my = ((e.clientY - rect.top) / rect.height) * GAME_HEIGHT;
+
+    if (gameState === "MENU") {
+      if (mx >= 450 && mx <= 750) {
+        if (my >= 285 && my <= 339) {
+          window.MagmaGame.Audio.startAmbience();
+          loadLevel(1);
+        } else if (my >= 365 && my <= 419) {
+          gameState = "INSTRUCTIONS";
+        } else if (my >= 445 && my <= 499) {
+          showStatus("Thanks for playing Magma Thermopile!", "#ff8c32", 2.0);
+        }
+      }
+      return;
+    }
+
+    if (gameState === "INSTRUCTIONS") {
+      if (mx >= 470 && mx <= 730 && my >= 545 && my <= 593) {
+        gameState = "MENU";
+      }
+      return;
+    }
 
     if (gameState === "WIN") {
       if (mx >= 470 && mx <= 730 && my >= 375 && my <= 423) {
@@ -323,6 +344,14 @@
 
   function render() {
     renderBackground();
+    if (gameState === "MENU") {
+      window.MagmaGame.renderMenu(ctx, elapsedTime);
+      return;
+    }
+    if (gameState === "INSTRUCTIONS") {
+      window.MagmaGame.renderInstructions(ctx);
+      return;
+    }
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
     window.MagmaGame.renderDoors(ctx, doors, elapsedTime);
     window.MagmaGame.renderVents(ctx, vents, elapsedTime);
