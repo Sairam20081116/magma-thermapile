@@ -11,10 +11,14 @@
   const env = window.MagmaGame.createLevel1Environment();
   const player = window.MagmaGame.createPlayer(84, 502);
   const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
+  const particles = [];
   const keys = {};
 
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (e.code === "KeyE" && !e.repeat) {
+      window.MagmaGame.tryCollectEmber(player, embers, particles);
+    }
   });
   window.addEventListener("keyup", (e) => {
     keys[e.code] = false;
@@ -44,6 +48,13 @@
       player.y = 502;
       player.vx = 0;
       player.vy = 0;
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
     }
     for (const spark of bgSparks) {
       spark.y -= spark.speedY * dt;
@@ -77,6 +88,13 @@
     ctx.fillRect(0, GAME_HEIGHT - 90, GAME_WIDTH, 90);
 
     // Floating embers in background
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
     for (const spark of bgSparks) {
       const alpha = 0.35 + 0.35 * Math.sin(elapsedTime * 3 + spark.phase);
       ctx.fillStyle = `rgba(255, 136, 40, ${alpha})`;
@@ -88,6 +106,13 @@
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
     window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
+    for (const p of particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      ctx.restore();
+    }
     window.MagmaGame.renderPlayer(ctx, player);
     window.MagmaGame.renderHUD(ctx, { level: 1 });
   }
