@@ -112,6 +112,11 @@
 
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    window.MagmaGame.Audio.startAmbience();
+    if (e.code === "KeyM" && !e.repeat) {
+      const isMuted = window.MagmaGame.Audio.toggleMute();
+      showStatus(isMuted ? "AUDIO MUTED" : "AUDIO UNMUTED", "#c8bfe0", 1.4);
+    }
     if (e.code === "KeyE" && !e.repeat) {
       const res = window.MagmaGame.tryCollectEmber(player, embers, particles);
       if (res.collected) {

@@ -4,6 +4,7 @@ window.MagmaGame = window.MagmaGame || {};
 window.MagmaGame.Audio = (function () {
   let ctx = null;
   let muted = false;
+  let ambienceStarted = false;
 
   function ensureCtx() {
     if (!ctx) {
@@ -57,6 +58,21 @@ window.MagmaGame.Audio = (function () {
     toggleMute: function () {
       muted = !muted;
       return muted;
+    },
+    startAmbience: function () {
+      if (ambienceStarted || muted) return;
+      const c = ensureCtx();
+      if (!c) return;
+      ambienceStarted = true;
+      // Subtle low-frequency volcanic rumble
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(52, c.currentTime);
+      gain.gain.setValueAtTime(0.025, c.currentTime);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start();
     }
   };
 })();
