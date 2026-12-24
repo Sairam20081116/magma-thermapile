@@ -51,8 +51,8 @@
       env = window.MagmaGame.createLevel2Environment();
       player = window.MagmaGame.createPlayer(72, 512);
       embers = [
-        window.MagmaGame.createEmber("e1", 340, 210, 65, 1.4),
-        window.MagmaGame.createEmber("e2", 360, 520, 65, 1.4)
+        window.MagmaGame.createEmber("e1", 340, 210, 65, 1.15),
+        window.MagmaGame.createEmber("e2", 360, 520, 65, 1.15)
       ];
       thermopiles = [
         window.MagmaGame.createThermopile("tp1", 610, 174, 135, 50, "d1"),
