@@ -22,6 +22,7 @@
       { x: 993, y: 448 }
     ])
   ];
+  let fog = window.MagmaGame.createFogSystem(false);
 
   function loadLevel(levelNum) {
     currentLevel = levelNum;
@@ -40,6 +41,7 @@
           { x: 993, y: 448 }
         ])
       ];
+      fog = window.MagmaGame.createFogSystem(false);
       showStatus("LEVEL 1: COLLECT EMBER (E)", "#ffd166", 3.0);
     } else {
       env = window.MagmaGame.createLevel2Environment();
@@ -64,6 +66,7 @@
           { x: 1042, y: 368 }
         ])
       ];
+      fog = window.MagmaGame.createFogSystem(true);
       showStatus("LEVEL 2: POWER BOTH THERMOPILES!", "#ff922b", 3.0);
     }
   }
@@ -211,6 +214,7 @@
       window.MagmaGame.Audio.playActivate();
     }
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
+    window.MagmaGame.updateFog(fog, dt, elapsedTime);
     if (cooled.length > 0) {
       window.MagmaGame.Audio.playWarning();
       showStatus("EMBER COOLED", "#8e889b", 2.0);
@@ -256,6 +260,7 @@
 
     // Floating embers in background
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
+    window.MagmaGame.updateFog(fog, dt, elapsedTime);
     if (cooled.length > 0) {
       window.MagmaGame.Audio.playWarning();
       showStatus("EMBER COOLED", "#8e889b", 2.0);
@@ -279,7 +284,7 @@
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
     window.MagmaGame.renderDoors(ctx, doors, elapsedTime);
-    window.MagmaGame.renderThermopiles(ctx, thermopiles, elapsedTime, 0);
+    window.MagmaGame.renderThermopiles(ctx, thermopiles, elapsedTime, fog.density);
     window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
     for (const p of particles) {
       ctx.save();
@@ -289,6 +294,7 @@
       ctx.restore();
     }
     window.MagmaGame.renderPlayer(ctx, player);
+    window.MagmaGame.renderFog(ctx, fog);
     window.MagmaGame.renderHUD(ctx, {
       level: currentLevel,
       heatEnergy: player.heatEnergy,
