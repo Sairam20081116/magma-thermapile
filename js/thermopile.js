@@ -26,6 +26,29 @@ window.MagmaGame.isThermopileAligned = function (tp) {
   return diff <= tp.tolerance;
 };
 
+window.MagmaGame.rotateThermopile = function (tp) {
+  if (tp.active) return false;
+  tp.angle = (tp.angle + 45) % 360;
+  return true;
+};
+
+window.MagmaGame.findNearestThermopile = function (player, thermopiles, maxDist) {
+  const px = player.x + player.w / 2;
+  const py = player.y + player.h / 2;
+  let best = null;
+  let bestDist = maxDist || 76;
+  for (const tp of thermopiles) {
+    const cx = tp.x + tp.w / 2;
+    const cy = tp.y + tp.h / 2;
+    const d = Math.hypot(px - cx, py - cy);
+    if (d <= bestDist) {
+      bestDist = d;
+      best = tp;
+    }
+  }
+  return best;
+};
+
 window.MagmaGame.renderThermopiles = function (ctx, thermopiles, time, fogOpacity) {
   const indicatorAlpha = Math.max(0.18, 1 - (fogOpacity || 0) * 0.85);
 

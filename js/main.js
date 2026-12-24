@@ -33,6 +33,30 @@
         showStatus(`EMBER COLLECTED (+${res.amount} HEAT)`, "#ffd166", 2.0);
       }
     }
+    if (e.code === "KeyR" && !e.repeat) {
+      const tp = window.MagmaGame.findNearestThermopile(player, thermopiles, 80);
+      if (tp && window.MagmaGame.rotateThermopile(tp)) {
+        window.MagmaGame.Audio.playRotate();
+        const aligned = window.MagmaGame.isThermopileAligned(tp);
+        showStatus(aligned ? `ALIGNED (${tp.angle}°)` : `ANGLE: ${tp.angle}° / ${tp.targetAngle}°`, aligned ? "#2de39a" : "#38d9ff", 1.5);
+      }
+    }
+  });
+
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * GAME_WIDTH;
+    const my = ((e.clientY - rect.top) / rect.height) * GAME_HEIGHT;
+    for (const tp of thermopiles) {
+      if (mx >= tp.x - 10 && mx <= tp.x + tp.w + 10 && my >= tp.y - 10 && my <= tp.y + tp.h + 10) {
+        if (window.MagmaGame.rotateThermopile(tp)) {
+          window.MagmaGame.Audio.playRotate();
+          const aligned = window.MagmaGame.isThermopileAligned(tp);
+          showStatus(aligned ? `ALIGNED (${tp.angle}°)` : `ANGLE: ${tp.angle}° / ${tp.targetAngle}°`, aligned ? "#2de39a" : "#38d9ff", 1.5);
+        }
+        break;
+      }
+    }
   });
   window.addEventListener("keyup", (e) => {
     keys[e.code] = false;
