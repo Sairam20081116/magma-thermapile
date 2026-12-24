@@ -180,8 +180,10 @@
     const doorOpened = window.MagmaGame.updateDoors(doors, thermopiles, dt);
     if (doorOpened) {
       window.MagmaGame.Audio.playDoorOpen();
-      env.exitDoor.unlocked = doors.every((d) => d.isOpen);
-      showStatus("DOOR OPENED", "#2de39a", 2.0);
+      const allActive = thermopiles.every((tp) => tp.active);
+      const allOpen = doors.every((d) => d.isOpen);
+      env.exitDoor.unlocked = allActive && allOpen;
+      showStatus(env.exitDoor.unlocked ? "EXIT UNLOCKED!" : "DOOR OPENED", "#2de39a", 2.0);
     }
     const closedDoors = doors.filter((d) => !d.isOpen).map((d) => ({ x: d.x, y: d.y, w: d.w, h: d.h }));
     const solids = [...env.walls, ...env.platforms, ...closedDoors];
@@ -193,10 +195,12 @@
     }, solids);
 
     if (window.MagmaGame.checkLavaHazard(player, env.lavaPools)) {
-      player.x = 84;
-      player.y = 502;
+      player.x = currentLevel === 1 ? 84 : 72;
+      player.y = currentLevel === 1 ? 502 : 512;
       player.vx = 0;
       player.vy = 0;
+      window.MagmaGame.Audio.playWarning();
+      showStatus("LAVA HAZARD! RESPAWNED", "#ff6b6b", 1.6);
     }
 
     if (
