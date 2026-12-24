@@ -111,12 +111,20 @@
   }
 
   window.addEventListener("keydown", (e) => {
+    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+      e.preventDefault();
+    }
     keys[e.code] = true;
     window.MagmaGame.Audio.startAmbience();
     if (e.code === "KeyM" && !e.repeat) {
       const isMuted = window.MagmaGame.Audio.toggleMute();
       showStatus(isMuted ? "AUDIO MUTED" : "AUDIO UNMUTED", "#c8bfe0", 1.4);
     }
+    if (e.code === "KeyR" && !e.repeat && (gameState === "WIN" || gameState === "LOSE")) {
+      loadLevel(currentLevel);
+      return;
+    }
+    if (gameState !== "PLAYING") return;
     if (e.code === "KeyE" && !e.repeat) {
       const res = window.MagmaGame.tryCollectEmber(player, embers, particles);
       if (res.collected) {
@@ -125,10 +133,6 @@
       }
     }
     if (e.code === "KeyR" && !e.repeat) {
-      if (gameState === "WIN" || gameState === "LOSE") {
-        loadLevel(currentLevel);
-        return;
-      }
       const tp = window.MagmaGame.findNearestThermopile(player, thermopiles, 80);
       if (tp && window.MagmaGame.rotateThermopile(tp)) {
         window.MagmaGame.Audio.playRotate();
