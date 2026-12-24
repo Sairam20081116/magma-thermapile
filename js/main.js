@@ -23,6 +23,7 @@
     ])
   ];
   let fog = window.MagmaGame.createFogSystem(false);
+  let vents = [];
 
   function loadLevel(levelNum) {
     currentLevel = levelNum;
@@ -42,6 +43,7 @@
         ])
       ];
       fog = window.MagmaGame.createFogSystem(false);
+      vents = [];
       showStatus("LEVEL 1: COLLECT EMBER (E)", "#ffd166", 3.0);
     } else {
       env = window.MagmaGame.createLevel2Environment();
@@ -67,6 +69,10 @@
         ])
       ];
       fog = window.MagmaGame.createFogSystem(true);
+      vents = [
+        window.MagmaGame.createBasaltVent(490, 144, 30, 96, 6.5, 2.5, 0),
+        window.MagmaGame.createBasaltVent(490, 424, 30, 96, 7.5, 2.5, 3.0)
+      ];
       showStatus("LEVEL 2: POWER BOTH THERMOPILES!", "#ff922b", 3.0);
     }
   }
@@ -189,7 +195,8 @@
       showStatus(env.exitDoor.unlocked ? "EXIT UNLOCKED!" : "DOOR OPENED", "#2de39a", 2.0);
     }
     const closedDoors = doors.filter((d) => !d.isOpen).map((d) => ({ x: d.x, y: d.y, w: d.w, h: d.h }));
-    const solids = [...env.walls, ...env.platforms, ...closedDoors];
+    const activeVents = vents.filter((v) => v.state === "ACTIVE").map((v) => ({ x: v.x, y: v.y, w: v.w, h: v.h }));
+    const solids = [...env.walls, ...env.platforms, ...closedDoors, ...activeVents];
     window.MagmaGame.updatePlayerMovement(player, keys, dt, {
       left: 28,
       right: 1172,
@@ -215,6 +222,7 @@
     }
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
     window.MagmaGame.updateFog(fog, dt, elapsedTime);
+    window.MagmaGame.updateVents(vents, dt);
     if (cooled.length > 0) {
       window.MagmaGame.Audio.playWarning();
       showStatus("EMBER COOLED", "#8e889b", 2.0);
@@ -261,6 +269,7 @@
     // Floating embers in background
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
     window.MagmaGame.updateFog(fog, dt, elapsedTime);
+    window.MagmaGame.updateVents(vents, dt);
     if (cooled.length > 0) {
       window.MagmaGame.Audio.playWarning();
       showStatus("EMBER COOLED", "#8e889b", 2.0);
@@ -284,6 +293,7 @@
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
     window.MagmaGame.renderDoors(ctx, doors, elapsedTime);
+    window.MagmaGame.renderVents(ctx, vents, elapsedTime);
     window.MagmaGame.renderThermopiles(ctx, thermopiles, elapsedTime, fog.density);
     window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
     for (const p of particles) {

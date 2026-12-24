@@ -34,3 +34,58 @@ window.MagmaGame.renderFog = function (ctx, fog) {
   }
   ctx.restore();
 };
+
+window.MagmaGame.createBasaltVent = function (x, y, w, h, cycleDuration, activeDuration, phaseOffset) {
+  return {
+    x: x,
+    y: y,
+    w: w || 34,
+    h: h || 96,
+    cycleDuration: cycleDuration || 6.0,
+    activeDuration: activeDuration || 2.4,
+    timer: phaseOffset || 0,
+    state: "IDLE" // "IDLE", "WARNING", "ACTIVE"
+  };
+};
+
+window.MagmaGame.updateVents = function (vents, dt) {
+  let anyWarning = false;
+  for (const v of vents) {
+    v.timer = (v.timer + dt) % v.cycleDuration;
+    const warnStart = v.cycleDuration - v.activeDuration - 1.2;
+    const activeStart = v.cycleDuration - v.activeDuration;
+    if (v.timer >= activeStart) {
+      v.state = "ACTIVE";
+    } else if (v.timer >= warnStart) {
+      v.state = "WARNING";
+      anyWarning = true;
+    } else {
+      v.state = "IDLE";
+    }
+  }
+  return anyWarning;
+};
+
+window.MagmaGame.renderVents = function (ctx, vents, time) {
+  for (const v of vents) {
+    // Vent base
+    ctx.fillStyle = "#362b3b";
+    ctx.fillRect(v.x - 4, v.y + v.h - 10, v.w + 8, 10);
+
+    if (v.state === "WARNING") {
+      const blink = 0.4 + 0.6 * Math.abs(Math.sin(time * 12));
+      ctx.fillStyle = `rgba(255, 190, 40, ${blink})`;
+      ctx.fillRect(v.x, v.y + v.h - 14, v.w, 6);
+      ctx.font = "bold 12px Courier New";
+      ctx.textAlign = "center";
+      ctx.fillText("!", v.x + v.w / 2, v.y + v.h - 20);
+    } else if (v.state === "ACTIVE") {
+      // Solidifying basalt crust column
+      ctx.fillStyle = "#483a4f";
+      ctx.fillRect(v.x, v.y, v.w, v.h);
+      ctx.strokeStyle = "#ff6b2b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(v.x, v.y, v.w, v.h);
+    }
+  }
+};
