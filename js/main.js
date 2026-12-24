@@ -87,6 +87,7 @@
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
     window.MagmaGame.renderPlayer(ctx, player);
+    window.MagmaGame.renderHUD(ctx, { level: 1 });
   }
 
   function gameLoop(timestamp) {
