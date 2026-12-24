@@ -1,0 +1,77 @@
+// Magma Thermopile - Phase 1: Project Initialization
+(function () {
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const GAME_WIDTH = 1200;
+  const GAME_HEIGHT = 720;
+
+  let lastTime = 0;
+  let elapsedTime = 0;
+
+  // Background lava glow particles
+  const bgSparks = Array.from({ length: 28 }, (_, i) => ({
+    x: (i * 47) % GAME_WIDTH,
+    y: 120 + ((i * 73) % (GAME_HEIGHT - 160)),
+    size: 2 + (i % 3),
+    speedY: 12 + (i % 5) * 4,
+    phase: i * 0.7
+  }));
+
+  function update(dt) {
+    elapsedTime += dt;
+    for (const spark of bgSparks) {
+      spark.y -= spark.speedY * dt;
+      if (spark.y < 80) {
+        spark.y = GAME_HEIGHT - 40;
+      }
+    }
+  }
+
+  function renderBackground() {
+    // Dark basalt cave gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
+    grad.addColorStop(0, "#120e15");
+    grad.addColorStop(0.55, "#1b141c");
+    grad.addColorStop(1, "#2a1412");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+    // Subtle pixel-art basalt brick texture
+    ctx.fillStyle = "rgba(42, 34, 46, 0.35)";
+    for (let y = 0; y < GAME_HEIGHT; y += 32) {
+      const offset = (y / 32) % 2 === 0 ? 0 : 24;
+      for (let x = offset; x < GAME_WIDTH; x += 48) {
+        ctx.fillRect(x, y, 44, 28);
+      }
+    }
+
+    // Distant glowing magma veins
+    const pulse = 0.55 + 0.25 * Math.sin(elapsedTime * 2.2);
+    ctx.fillStyle = `rgba(255, 88, 24, ${pulse * 0.16})`;
+    ctx.fillRect(0, GAME_HEIGHT - 90, GAME_WIDTH, 90);
+
+    // Floating embers in background
+    for (const spark of bgSparks) {
+      const alpha = 0.35 + 0.35 * Math.sin(elapsedTime * 3 + spark.phase);
+      ctx.fillStyle = `rgba(255, 136, 40, ${alpha})`;
+      ctx.fillRect(Math.round(spark.x), Math.round(spark.y), spark.size, spark.size);
+    }
+  }
+
+  function render() {
+    renderBackground();
+  }
+
+  function gameLoop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+    lastTime = timestamp;
+
+    update(dt);
+    render();
+    requestAnimationFrame(gameLoop);
+  }
+
+  requestAnimationFrame(gameLoop);
+})();
