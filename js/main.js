@@ -9,6 +9,7 @@
   let lastTime = 0;
   let elapsedTime = 0;
   let currentLevel = 1;
+  let levelTimer = 0;
   let gameState = "PLAYING"; // "MENU", "INSTRUCTIONS", "PLAYING", "WIN", "LOSE"
 
   let env = window.MagmaGame.createLevel1Environment();
@@ -27,6 +28,7 @@
 
   function loadLevel(levelNum) {
     currentLevel = levelNum;
+    levelTimer = 0;
     gameState = "PLAYING";
     particles.length = 0;
 
@@ -186,6 +188,8 @@
 
   function update(dt) {
     elapsedTime += dt;
+    if (gameState !== "PLAYING") return;
+    levelTimer += dt;
     const doorOpened = window.MagmaGame.updateDoors(doors, thermopiles, dt);
     if (doorOpened) {
       window.MagmaGame.Audio.playDoorOpen();
