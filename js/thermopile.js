@@ -49,6 +49,33 @@ window.MagmaGame.findNearestThermopile = function (player, thermopiles, maxDist)
   return best;
 };
 
+window.MagmaGame.transferHeatToThermopile = function (player, tp) {
+  if (!tp) return { status: "NONE" };
+  if (tp.active) return { status: "ALREADY_ACTIVE" };
+  if (!window.MagmaGame.isThermopileAligned(tp)) {
+    return { status: "ALIGNMENT_REQUIRED" };
+  }
+  if (player.heatEnergy <= 0) {
+    return { status: "INSUFFICIENT_ENERGY" };
+  }
+
+  const needed = Math.max(0, tp.requiredEnergy - tp.energy);
+  const transfer = Math.min(player.heatEnergy, needed);
+  if (transfer <= 0) return { status: "FULL" };
+
+  player.heatEnergy -= transfer;
+  tp.energy += transfer;
+  tp.charging = true;
+  player.interactTimer = 0.25;
+
+  if (tp.energy >= tp.requiredEnergy) {
+    tp.active = true;
+    tp.charging = false;
+    return { status: "THERMOPILE_ACTIVE", transferred: transfer };
+  }
+  return { status: "CHARGING", transferred: transfer };
+};
+
 window.MagmaGame.renderThermopiles = function (ctx, thermopiles, time, fogOpacity) {
   const indicatorAlpha = Math.max(0.18, 1 - (fogOpacity || 0) * 0.85);
 

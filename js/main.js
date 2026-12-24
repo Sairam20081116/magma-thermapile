@@ -41,6 +41,26 @@
         showStatus(aligned ? `ALIGNED (${tp.angle}°)` : `ANGLE: ${tp.angle}° / ${tp.targetAngle}°`, aligned ? "#2de39a" : "#38d9ff", 1.5);
       }
     }
+    if (e.code === "Space" && !e.repeat) {
+      e.preventDefault();
+      const tp = window.MagmaGame.findNearestThermopile(player, thermopiles, 85);
+      if (tp) {
+        const res = window.MagmaGame.transferHeatToThermopile(player, tp);
+        if (res.status === "ALIGNMENT_REQUIRED") {
+          window.MagmaGame.Audio.playWarning();
+          showStatus("ALIGNMENT REQUIRED", "#ff6b6b", 1.8);
+        } else if (res.status === "INSUFFICIENT_ENERGY") {
+          window.MagmaGame.Audio.playWarning();
+          showStatus("INSUFFICIENT ENERGY", "#ff6b6b", 1.8);
+        } else if (res.status === "CHARGING") {
+          window.MagmaGame.Audio.playTransfer();
+          showStatus("CHARGING", "#ffd166", 1.6);
+        } else if (res.status === "THERMOPILE_ACTIVE") {
+          window.MagmaGame.Audio.playActivate();
+          showStatus("THERMOPILE ACTIVE", "#2de39a", 2.2);
+        }
+      }
+    }
   });
 
   canvas.addEventListener("click", (e) => {
