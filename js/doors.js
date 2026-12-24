@@ -74,6 +74,12 @@ window.MagmaGame.renderDoors = function (ctx, doors, time) {
       // Glowing energy lock strip
       ctx.fillStyle = d.isOpen ? "#2de39a" : d.power > 0 ? "#ffd166" : "#ff4d2e";
       ctx.fillRect(d.x + d.w / 2 - 3, d.y + 8, 6, Math.max(0, visibleH - 16));
+
+      // Mechanical opening glow
+      if (d.openProgress > 0 && !d.isOpen) {
+        ctx.fillStyle = "rgba(45, 227, 154, 0.45)";
+        ctx.fillRect(d.x - 2, d.y + visibleH - 4, d.w + 4, 6);
+      }
     }
 
     // Power requirement indicator
