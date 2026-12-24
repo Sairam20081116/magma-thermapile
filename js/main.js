@@ -9,6 +9,15 @@
   let lastTime = 0;
   let elapsedTime = 0;
   const env = window.MagmaGame.createLevel1Environment();
+  const player = window.MagmaGame.createPlayer(84, 502);
+  const keys = {};
+
+  window.addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+  });
+  window.addEventListener("keyup", (e) => {
+    keys[e.code] = false;
+  });
 
   // Background lava glow particles
   const bgSparks = Array.from({ length: 28 }, (_, i) => ({
@@ -21,6 +30,12 @@
 
   function update(dt) {
     elapsedTime += dt;
+    window.MagmaGame.updatePlayerMovement(player, keys, dt, {
+      left: 28,
+      right: 1172,
+      top: 100,
+      bottom: 692
+    });
     for (const spark of bgSparks) {
       spark.y -= spark.speedY * dt;
       if (spark.y < 80) {
@@ -63,6 +78,7 @@
   function render() {
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
+    window.MagmaGame.renderPlayer(ctx, player);
   }
 
   function gameLoop(timestamp) {
