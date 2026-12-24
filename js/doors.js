@@ -17,6 +17,24 @@ window.MagmaGame.createDoor = function (id, x, y, w, h, cablePoints) {
   };
 };
 
+window.MagmaGame.updateDoors = function (doors, thermopiles, dt) {
+  let anyJustOpened = false;
+  for (const d of doors) {
+    const linkedTp = thermopiles.find((tp) => tp.linkedDoorId === d.id);
+    if (linkedTp && linkedTp.active && d.power < d.maxPower) {
+      d.power = Math.min(d.maxPower, d.power + 65 * dt);
+    }
+    if (d.power >= d.maxPower && !d.isOpen) {
+      d.openProgress = Math.min(1, d.openProgress + 1.2 * dt);
+      if (d.openProgress >= 1) {
+        d.isOpen = true;
+        anyJustOpened = true;
+      }
+    }
+  }
+  return anyJustOpened;
+};
+
 window.MagmaGame.renderDoors = function (ctx, doors, time) {
   for (const d of doors) {
     // Draw energy cable from thermopile to door

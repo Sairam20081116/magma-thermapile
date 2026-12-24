@@ -122,6 +122,12 @@
 
   function update(dt) {
     elapsedTime += dt;
+    const doorOpened = window.MagmaGame.updateDoors(doors, thermopiles, dt);
+    if (doorOpened) {
+      window.MagmaGame.Audio.playDoorOpen();
+      env.exitDoor.unlocked = doors.every((d) => d.isOpen);
+      showStatus("DOOR OPENED", "#2de39a", 2.0);
+    }
     const closedDoors = doors.filter((d) => !d.isOpen).map((d) => ({ x: d.x, y: d.y, w: d.w, h: d.h }));
     const solids = [...env.walls, ...env.platforms, ...closedDoors];
     window.MagmaGame.updatePlayerMovement(player, keys, dt, {
