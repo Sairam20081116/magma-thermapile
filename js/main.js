@@ -13,11 +13,24 @@
   const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
   const particles = [];
   const keys = {};
+  let statusMessage = "HEAT AVAILABLE";
+  let statusColor = "#ff922b";
+  let statusTimer = 2.5;
+
+  function showStatus(msg, color, duration) {
+    statusMessage = msg;
+    statusColor = color || "#ff922b";
+    statusTimer = duration || 2.0;
+  }
 
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
     if (e.code === "KeyE" && !e.repeat) {
-      window.MagmaGame.tryCollectEmber(player, embers, particles);
+      const res = window.MagmaGame.tryCollectEmber(player, embers, particles);
+      if (res.collected) {
+        window.MagmaGame.Audio.playCollect();
+        showStatus(`EMBER COLLECTED (+${res.amount} HEAT)`, "#ffd166", 2.0);
+      }
     }
   });
   window.addEventListener("keyup", (e) => {
@@ -49,7 +62,12 @@
       player.vx = 0;
       player.vy = 0;
     }
-    window.MagmaGame.updateEmbers(embers, dt);
+    const cooled = window.MagmaGame.updateEmbers(embers, dt);
+    if (cooled.length > 0) {
+      window.MagmaGame.Audio.playWarning();
+      showStatus("EMBER COOLED", "#8e889b", 2.0);
+    }
+    if (statusTimer > 0) statusTimer -= dt;
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;
@@ -89,7 +107,12 @@
     ctx.fillRect(0, GAME_HEIGHT - 90, GAME_WIDTH, 90);
 
     // Floating embers in background
-    window.MagmaGame.updateEmbers(embers, dt);
+    const cooled = window.MagmaGame.updateEmbers(embers, dt);
+    if (cooled.length > 0) {
+      window.MagmaGame.Audio.playWarning();
+      showStatus("EMBER COOLED", "#8e889b", 2.0);
+    }
+    if (statusTimer > 0) statusTimer -= dt;
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;
@@ -119,7 +142,10 @@
     window.MagmaGame.renderHUD(ctx, {
       level: 1,
       heatEnergy: player.heatEnergy,
-      maxHeatEnergy: player.maxHeatEnergy
+      maxHeatEnergy: player.maxHeatEnergy,
+      statusMessage,
+      statusColor,
+      statusTimer
     });
   }
 

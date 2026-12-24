@@ -40,4 +40,20 @@ window.MagmaGame.renderHUD = function (ctx, state) {
   ctx.strokeStyle = "#5c4766";
   ctx.lineWidth = 2;
   ctx.strokeRect(meterX, meterY, meterW, meterH);
+
+  // Status toast message
+  if (state.statusMessage && state.statusTimer > 0) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, state.statusTimer * 2);
+    ctx.fillStyle = "rgba(18, 13, 22, 0.88)";
+    ctx.fillRect(420, 84, 360, 32);
+    ctx.strokeStyle = state.statusColor || "#ff922b";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(420, 84, 360, 32);
+    ctx.fillStyle = state.statusColor || "#ffe8cc";
+    ctx.font = "bold 14px Courier New";
+    ctx.textAlign = "center";
+    ctx.fillText(state.statusMessage, 600, 105);
+    ctx.restore();
+  }
 };
