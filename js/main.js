@@ -11,6 +11,7 @@
   const env = window.MagmaGame.createLevel1Environment();
   const player = window.MagmaGame.createPlayer(84, 502);
   const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
+  const thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
   const particles = [];
   const keys = {};
   let statusMessage = "HEAT AVAILABLE";
@@ -130,6 +131,7 @@
   function render() {
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
+    window.MagmaGame.renderThermopiles(ctx, thermopiles, elapsedTime, 0);
     window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
     for (const p of particles) {
       ctx.save();
