@@ -10,6 +10,7 @@
   let elapsedTime = 0;
   const env = window.MagmaGame.createLevel1Environment();
   const player = window.MagmaGame.createPlayer(84, 502);
+  const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
   const keys = {};
 
   window.addEventListener("keydown", (e) => {
@@ -86,6 +87,7 @@
   function render() {
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
+    window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
     window.MagmaGame.renderPlayer(ctx, player);
     window.MagmaGame.renderHUD(ctx, { level: 1 });
   }
