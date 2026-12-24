@@ -8,6 +8,7 @@
 
   let lastTime = 0;
   let elapsedTime = 0;
+  const env = window.MagmaGame.createLevel1Environment();
 
   // Background lava glow particles
   const bgSparks = Array.from({ length: 28 }, (_, i) => ({
@@ -61,6 +62,7 @@
 
   function render() {
     renderBackground();
+    window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
   }
 
   function gameLoop(timestamp) {
