@@ -12,6 +12,13 @@
   const player = window.MagmaGame.createPlayer(84, 502);
   const embers = [window.MagmaGame.createEmber("e1", 265, 312, 60, 0)];
   const thermopiles = [window.MagmaGame.createThermopile("tp1", 588, 374, 90, 50, "d1")];
+  const doors = [
+    window.MagmaGame.createDoor("d1", 980, 448, 26, 92, [
+      { x: 646, y: 407 },
+      { x: 993, y: 407 },
+      { x: 993, y: 448 }
+    ])
+  ];
   const particles = [];
   const keys = {};
   let statusMessage = "HEAT AVAILABLE";
@@ -115,7 +122,8 @@
 
   function update(dt) {
     elapsedTime += dt;
-    const solids = [...env.walls, ...env.platforms];
+    const closedDoors = doors.filter((d) => !d.isOpen).map((d) => ({ x: d.x, y: d.y, w: d.w, h: d.h }));
+    const solids = [...env.walls, ...env.platforms, ...closedDoors];
     window.MagmaGame.updatePlayerMovement(player, keys, dt, {
       left: 28,
       right: 1172,
@@ -197,6 +205,7 @@
   function render() {
     renderBackground();
     window.MagmaGame.renderEnvironment(ctx, env, elapsedTime);
+    window.MagmaGame.renderDoors(ctx, doors, elapsedTime);
     window.MagmaGame.renderThermopiles(ctx, thermopiles, elapsedTime, 0);
     window.MagmaGame.renderEmbers(ctx, embers, elapsedTime);
     for (const p of particles) {
