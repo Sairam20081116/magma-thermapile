@@ -125,6 +125,10 @@
       }
     }
     if (e.code === "KeyR" && !e.repeat) {
+      if (gameState === "WIN" || gameState === "LOSE") {
+        loadLevel(currentLevel);
+        return;
+      }
       const tp = window.MagmaGame.findNearestThermopile(player, thermopiles, 80);
       if (tp && window.MagmaGame.rotateThermopile(tp)) {
         window.MagmaGame.Audio.playRotate();
@@ -164,6 +168,13 @@
     if (gameState === "WIN") {
       if (mx >= 470 && mx <= 730 && my >= 375 && my <= 423) {
         loadLevel(currentLevel === 1 ? 2 : 1);
+      }
+      return;
+    }
+
+    if (gameState === "LOSE") {
+      if (mx >= 470 && mx <= 730 && my >= 375 && my <= 423) {
+        loadLevel(currentLevel);
       }
       return;
     }
