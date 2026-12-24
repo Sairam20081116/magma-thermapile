@@ -117,6 +117,13 @@
     const rect = canvas.getBoundingClientRect();
     const mx = ((e.clientX - rect.left) / rect.width) * GAME_WIDTH;
     const my = ((e.clientY - rect.top) / rect.height) * GAME_HEIGHT;
+
+    if (gameState === "WIN") {
+      if (mx >= 470 && mx <= 730 && my >= 375 && my <= 423) {
+        loadLevel(currentLevel === 1 ? 2 : 1);
+      }
+      return;
+    }
     for (const tp of thermopiles) {
       if (mx >= tp.x - 10 && mx <= tp.x + tp.w + 10 && my >= tp.y - 10 && my <= tp.y + tp.h + 10) {
         if (window.MagmaGame.rotateThermopile(tp)) {
@@ -163,6 +170,14 @@
       player.y = 502;
       player.vx = 0;
       player.vy = 0;
+    }
+
+    if (
+      env.exitDoor.unlocked &&
+      window.MagmaGame.rectsOverlap(player, env.exitDoor)
+    ) {
+      gameState = "WIN";
+      window.MagmaGame.Audio.playActivate();
     }
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
     if (cooled.length > 0) {
@@ -244,13 +259,39 @@
     }
     window.MagmaGame.renderPlayer(ctx, player);
     window.MagmaGame.renderHUD(ctx, {
-      level: 1,
+      level: currentLevel,
       heatEnergy: player.heatEnergy,
       maxHeatEnergy: player.maxHeatEnergy,
       statusMessage,
       statusColor,
       statusTimer
     });
+
+    if (gameState === "WIN") {
+      ctx.fillStyle = "rgba(10, 8, 14, 0.78)";
+      ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+      ctx.fillStyle = "#1c1521";
+      ctx.fillRect(380, 220, 440, 260);
+      ctx.strokeStyle = "#2de39a";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(380, 220, 440, 260);
+
+      ctx.fillStyle = "#2de39a";
+      ctx.font = "bold 28px Courier New";
+      ctx.textAlign = "center";
+      ctx.fillText(`LEVEL ${currentLevel} COMPLETED`, 600, 290);
+
+      ctx.fillStyle = "#f4e8d8";
+      ctx.font = "15px Courier New";
+      ctx.fillText("Thermopile powered & exit reached!", 600, 335);
+
+      ctx.fillStyle = "#ff8c32";
+      ctx.fillRect(470, 375, 260, 48);
+      ctx.fillStyle = "#120d16";
+      ctx.font = "bold 16px Courier New";
+      ctx.fillText(currentLevel === 1 ? "CONTINUE TO LEVEL 2" : "PLAY AGAIN", 600, 405);
+    }
   }
 
   function gameLoop(timestamp) {
