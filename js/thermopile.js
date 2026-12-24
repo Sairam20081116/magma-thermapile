@@ -140,9 +140,9 @@ window.MagmaGame.renderThermopiles = function (ctx, thermopiles, time, fogOpacit
     ctx.fillRect(tp.x + 7, tp.y + tp.h - 11, (tp.w - 14) * ratio, 5);
 
     // Angle & status text
-    ctx.fillStyle = aligned ? "#8affcf" : "#ffd166";
+    ctx.fillStyle = tp.active ? "#2de39a" : aligned ? "#8affcf" : "#ffd166";
     ctx.font = "bold 10px Courier New";
     ctx.textAlign = "center";
-    ctx.fillText(`${tp.angle}° / ${tp.targetAngle}°`, cx, tp.y - 6);
+    ctx.fillText(tp.active ? "ACTIVE" : `${tp.angle}° / ${tp.targetAngle}°`, cx, tp.y - 6);
   }
 };
