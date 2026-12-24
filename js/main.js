@@ -49,6 +49,7 @@
       player.vx = 0;
       player.vy = 0;
     }
+    window.MagmaGame.updateEmbers(embers, dt);
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;
@@ -88,6 +89,7 @@
     ctx.fillRect(0, GAME_HEIGHT - 90, GAME_WIDTH, 90);
 
     // Floating embers in background
+    window.MagmaGame.updateEmbers(embers, dt);
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx * dt;

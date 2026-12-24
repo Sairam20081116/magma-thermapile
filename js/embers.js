@@ -21,6 +21,22 @@ window.MagmaGame.createEmber = function (id, x, y, maxEnergy, coolingRate) {
   };
 };
 
+window.MagmaGame.updateEmbers = function (embers, dt) {
+  const newlyCooled = [];
+  for (const e of embers) {
+    if (e.collected || e.cold) continue;
+    if (e.coolingRate > 0) {
+      e.energy = Math.max(0, e.energy - e.coolingRate * dt);
+      if (e.energy <= 0) {
+        e.energy = 0;
+        e.cold = true;
+        newlyCooled.push(e);
+      }
+    }
+  }
+  return newlyCooled;
+};
+
 window.MagmaGame.tryCollectEmber = function (player, embers, particles) {
   const px = player.x + player.w / 2;
   const py = player.y + player.h / 2;
