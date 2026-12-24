@@ -114,7 +114,11 @@
       ctx.restore();
     }
     window.MagmaGame.renderPlayer(ctx, player);
-    window.MagmaGame.renderHUD(ctx, { level: 1 });
+    window.MagmaGame.renderHUD(ctx, {
+      level: 1,
+      heatEnergy: player.heatEnergy,
+      maxHeatEnergy: player.maxHeatEnergy
+    });
   }
 
   function gameLoop(timestamp) {
