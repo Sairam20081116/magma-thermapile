@@ -229,6 +229,18 @@
       gameState = "WIN";
       window.MagmaGame.Audio.playActivate();
     }
+
+    // Lose condition: not enough total heat left to power remaining thermopiles
+    const neededHeat = thermopiles
+      .filter((tp) => !tp.active)
+      .reduce((sum, tp) => sum + Math.max(0, tp.requiredEnergy - tp.energy), 0);
+    const availableEmberHeat = embers
+      .filter((e) => !e.collected && !e.cold)
+      .reduce((sum, e) => sum + e.energy, 0);
+    if (neededHeat > 0 && player.heatEnergy + availableEmberHeat < neededHeat) {
+      gameState = "LOSE";
+      window.MagmaGame.Audio.playWarning();
+    }
     const cooled = window.MagmaGame.updateEmbers(embers, dt);
     window.MagmaGame.updateFog(fog, dt, elapsedTime);
     window.MagmaGame.updateVents(vents, dt);
@@ -355,6 +367,32 @@
       ctx.fillStyle = "#120d16";
       ctx.font = "bold 16px Courier New";
       ctx.fillText(currentLevel === 1 ? "CONTINUE TO LEVEL 2" : "PLAY AGAIN", 600, 405);
+    }
+
+    if (gameState === "LOSE") {
+      ctx.fillStyle = "rgba(10, 8, 14, 0.82)";
+      ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+      ctx.fillStyle = "#1c1521";
+      ctx.fillRect(380, 220, 440, 260);
+      ctx.strokeStyle = "#ff4d2e";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(380, 220, 440, 260);
+
+      ctx.fillStyle = "#ff4d2e";
+      ctx.font = "bold 26px Courier New";
+      ctx.textAlign = "center";
+      ctx.fillText("LEVEL FAILED", 600, 285);
+
+      ctx.fillStyle = "#f4e8d8";
+      ctx.font = "14px Courier New";
+      ctx.fillText("Embers cooled before thermopiles were powered.", 600, 330);
+
+      ctx.fillStyle = "#ff8c32";
+      ctx.fillRect(470, 375, 260, 48);
+      ctx.fillStyle = "#120d16";
+      ctx.font = "bold 16px Courier New";
+      ctx.fillText("RESTART LEVEL (R)", 600, 405);
     }
   }
 
